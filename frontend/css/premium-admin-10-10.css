@@ -1,0 +1,9 @@
+/* Admin visual alignment with the public atlas */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ka-forest:#123f35;--ka-green:#176b53;--ka-line:#e1e9e5;--ka-bg:#f5f8f6;--ka-shadow:0 12px 34px rgba(18,63,53,.075)}
+body{font-family:'DM Sans',Inter,system-ui,sans-serif!important;background:var(--ka-bg)!important;color:#172b27!important;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.title{font-family:Manrope,'DM Sans',sans-serif!important;letter-spacing:-.035em}
+button,.btn,input,select,textarea{font-family:'DM Sans',Inter,system-ui,sans-serif!important;border-radius:10px!important}
+button,.btn{font-weight:650!important}input,select,textarea{border-color:#d8e3de!important;padding:10px 12px!important}
+.card,.panel,.admin-card,.section,.modal-content{border-radius:16px!important;border-color:var(--ka-line)!important;box-shadow:var(--ka-shadow)!important}
+table{font-family:'DM Sans',sans-serif!important;border-collapse:separate;border-spacing:0}th{font-weight:700!important}

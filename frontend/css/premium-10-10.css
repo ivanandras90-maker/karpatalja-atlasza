@@ -1,0 +1,42 @@
+/* KÁRPÁTALJA ATLASZ — 10/10 PREMIUM DESIGN SYSTEM */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --ka-forest:#123f35;--ka-green:#176b53;--ka-green-2:#238267;--ka-mint:#eaf3ef;
+ --ka-ink:#172b27;--ka-muted:#687974;--ka-line:#e1e9e5;--ka-bg:#f5f8f6;--ka-white:#fff;
+ --ka-gold:#b99a5b;--ka-radius:16px;--ka-shadow:0 12px 34px rgba(18,63,53,.075);
+ --ka-font-body:'DM Sans',Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+ --ka-font-display:Manrope,'DM Sans',Inter,ui-sans-serif,system-ui,sans-serif;
+}
+html{scroll-behavior:smooth} body{font-family:var(--ka-font-body)!important;color:var(--ka-ink)!important;background:var(--ka-bg)!important;font-size:15px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5,h6,.brand strong,.section-title,.card-title{font-family:var(--ka-font-display)!important;letter-spacing:-.035em;line-height:1.2}
+h1{font-weight:800!important}h2{font-weight:750!important}h3,h4{font-weight:700!important}
+p,li,label,input,select,textarea,button,table{font-family:var(--ka-font-body)!important}
+a{transition:color .18s ease,background .18s ease,border-color .18s ease}
+button,.btn,.button,input,select,textarea{font-size:14px}button,.btn,.button{font-weight:650!important;letter-spacing:-.01em;border-radius:10px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(35,130,103,.25)!important;outline-offset:2px}
+.site-header,header{box-shadow:0 3px 18px rgba(12,44,37,.10)}
+.site-header .brand strong,.brand strong{font-family:var(--ka-font-display)!important;font-size:18px;letter-spacing:-.045em}
+.main-nav,nav{font-size:13px;font-weight:650;letter-spacing:.005em}
+.nav-link,.dropbtn,nav a{transition:all .18s ease!important}
+.container,.wrap{max-width:1280px}
+.hero{position:relative;overflow:hidden}.hero h1{font-size:clamp(34px,4.3vw,58px)!important;line-height:1.08!important;max-width:900px}.hero p{font-size:17px;line-height:1.75;max-width:760px}
+.eyebrow,.hero-kicker{font-size:11px!important;letter-spacing:.17em!important;font-weight:800!important}
+.atlas-section,.content-section{padding-top:64px!important;padding-bottom:64px!important}
+.section-head{margin-bottom:28px}.section-head h2,h2{font-size:clamp(25px,2.7vw,36px)!important}.section-head p{font-size:15px;max-width:760px;line-height:1.75}
+.atlas-card,.card,.atlas-section .card,.layer-workspace,.layer-panel,.layers-panel{border:1px solid var(--ka-line)!important;border-radius:var(--ka-radius)!important;box-shadow:var(--ka-shadow)!important}
+.atlas-card,.card{padding:24px!important}.atlas-card:hover,.card:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(18,63,53,.11)!important}
+.icon{width:46px;height:46px;display:grid;place-items:center}
+.btn-primary,.button-primary{box-shadow:0 7px 18px rgba(23,107,83,.18)!important}.btn-primary:hover,.button-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(23,107,83,.24)!important}
+input,select,textarea{border:1px solid #d8e3de!important;border-radius:10px!important;background:#fff!important;color:var(--ka-ink)!important;padding:10px 12px!important}input::placeholder,textarea::placeholder{color:#9aa9a3}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}th{font-weight:700;color:#38534a;background:#f1f6f3}th,td{padding:11px 13px;border-bottom:1px solid var(--ka-line);text-align:left}tr:last-child td{border-bottom:0}
+footer,.site-footer{font-size:13px;color:var(--ka-muted)}
+/* Map workspaces: polished controls, restrained panels, clear hierarchy */
+body:has(#map) #map{background:#e9efec}body:has(#map) header{box-shadow:0 5px 22px rgba(7,35,29,.16)}
+body:has(#map) .map-header{padding:24px clamp(18px,3vw,38px)!important}body:has(#map) .map-header h2{font-size:25px!important;font-weight:800!important}body:has(#map) .map-header p{font-size:14px;line-height:1.65}
+.layer-workspace,.layer-panel,.layers-panel{backdrop-filter:blur(12px);}
+.layer-workspace .layer-item,.layer-panel .layer-item,.layers-panel .layer-item{padding:12px 14px;border-bottom:1px solid #edf1ef}
+.layer-workspace button,.layer-panel button,.layers-panel button{font-weight:650;border-radius:9px;padding:8px 11px}
+.leaflet-control,.leaflet-bar,.leaflet-popup-content-wrapper{border:1px solid var(--ka-line)!important;border-radius:11px!important;box-shadow:0 5px 18px rgba(18,63,53,.12)!important;overflow:hidden}
+.leaflet-popup-content{font-family:var(--ka-font-body)!important;font-size:13px;line-height:1.55}
+@media(max-width:760px){.hero{padding:46px 0 40px!important}.hero h1{font-size:36px!important}.atlas-section,.content-section{padding:42px 0!important}.atlas-card,.card{padding:18px!important}body:has(#map) nav{padding:0 12px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

@@ -1639,6 +1639,48 @@ document.addEventListener("click",function(event){
 <link rel="stylesheet" href="css/georeferencing.css">
 <link rel="stylesheet" href="css/premium-unified.css">
 <link rel="stylesheet" href="css/layer-workspace-premium.css">
+
+<style>
+.ka-district-label {
+    background: rgba(255,255,255,.88);
+    border: 1px solid rgba(49,46,129,.55);
+    border-radius: 4px;
+    color: #24205f;
+    font-weight: 700;
+    font-size: 11px;
+    box-shadow: 0 1px 5px rgba(0,0,0,.18);
+}
+</style>
+
+<style id="ka-settlement-panel-styles">
+/* Kárpátalja Atlasza – települési információs panel */
+#map{width:calc(100% - 390px)!important;}
+#kaInfoPanel{position:fixed;z-index:1200;right:0;top:205px;bottom:0;width:390px;background:#fff;color:#202a32;border-left:1px solid #d9dee4;box-shadow:-5px 0 18px rgba(16,38,56,.10);font-family:Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.ka-panel-head{padding:18px 18px 14px;border-bottom:1px solid #e7e9ed;background:#fff;flex:none}
+.ka-panel-kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#a48649;font-weight:700}
+.ka-panel-title{font:700 22px Georgia,serif;color:#17374d;margin:7px 0 5px;line-height:1.2}
+.ka-panel-subtitle{font-size:12px;color:#77818a;line-height:1.4}
+.ka-panel-body{overflow-y:auto;padding:12px 15px 24px;min-height:0}
+.ka-panel-empty{padding:35px 20px;text-align:center;color:#687782;font-size:14px;line-height:1.7}
+.ka-panel-empty .icon{font-size:32px;display:block;margin-bottom:12px}
+.ka-panel-section{margin:0 0 13px;border:1px solid #e5e8ec;border-radius:5px;overflow:hidden}
+.ka-panel-section h3{margin:0;padding:9px 11px;background:#f0efff;color:#263b55;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
+.ka-panel-row{display:grid;grid-template-columns:minmax(0,42%) minmax(0,58%);gap:7px;padding:9px 10px;border-top:1px solid #edf0f2;font-size:12px;line-height:1.45;align-items:start}
+.ka-panel-row:first-of-type{border-top:0}.ka-panel-label{color:#637181}.ka-panel-value{color:#202a32;font-weight:600;overflow-wrap:anywhere}
+.ka-panel-detail{border:0;background:none;color:#315fbd;text-decoration:underline;cursor:pointer;font:inherit;font-size:11px;padding:3px 0 0;display:block;text-align:left}
+.ka-panel-actions{display:flex;gap:7px;margin-top:10px}.ka-panel-actions button,.ka-detail-close{border:1px solid #d6dce2;background:#f8fafc;color:#28445a;border-radius:4px;padding:7px 9px;font-size:11px;cursor:pointer}
+#kaDetailModal{position:fixed;z-index:5000;inset:0;background:rgba(12,25,35,.42);display:none;align-items:center;justify-content:center;padding:18px;font-family:Arial,sans-serif}
+#kaDetailModal.open{display:flex}.ka-detail-card{width:min(650px,96vw);max-height:85vh;background:#fff;border-radius:7px;box-shadow:0 15px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.ka-detail-top{padding:16px 19px;border-bottom:1px solid #e5e8ec;display:flex;align-items:center;justify-content:space-between;gap:10px}.ka-detail-top h3{margin:0;color:#17374d;font:700 19px Georgia,serif}.ka-detail-content{padding:16px 19px;overflow:auto}.ka-detail-table{width:100%;border-collapse:collapse;font-size:13px}.ka-detail-table td{padding:9px 8px;border-bottom:1px solid #edf0f2;vertical-align:top}.ka-detail-table td:first-child{width:38%;color:#64717d}.ka-detail-source{margin-top:15px;padding:12px;background:#f6f8fb;border-left:3px solid #c09d57;font-size:12px;line-height:1.6;color:#53616d}.ka-detail-source a{color:#2457a6}
+@media(max-width:900px){#map{width:100%!important}#kaInfoPanel{top:auto;left:0;right:0;bottom:0;width:100%;height:44vh;border-left:0;border-top:1px solid #d9dee4;box-shadow:0 -5px 18px rgba(16,38,56,.12)}#kaInfoPanel.collapsed{height:48px}#kaInfoPanel.collapsed .ka-panel-body{display:none}.ka-panel-head{padding:10px 14px}.ka-panel-title{font-size:18px;margin:3px 0}.ka-panel-subtitle{display:none}}
+
+/* Egyedi, felhasználó által szerkeszthető adatlapok */
+#kaInfoPanel .ka-panel-actions{flex-wrap:wrap}#kaInfoPanel .ka-panel-actions button{background:#f5f7fb;border:1px solid #d9e0e8;border-radius:4px;padding:7px 9px;color:#23435b;cursor:pointer;font-size:11px}
+.ka-page-modal{position:fixed;z-index:6000;inset:0;background:rgba(12,25,35,.55);display:none;align-items:center;justify-content:center;padding:16px;font-family:Arial,sans-serif}.ka-page-modal.open{display:flex}.ka-page-card{width:min(980px,98vw);max-height:92vh;background:#fff;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden}.ka-page-content{padding:16px 20px 20px;overflow:auto}.ka-page-toolbar,.ka-table-editor-head,.ka-page-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.ka-page-toolbar button,.ka-table-editor-head button,.ka-page-footer button{border:1px solid #d5dce4;background:#f7f9fc;color:#24465e;border-radius:4px;padding:8px 11px;cursor:pointer}.ka-page-toolbar select,.ka-page-grid input,.ka-page-grid select{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #cfd7df;border-radius:4px;background:white;color:#263746}.ka-page-toolbar label{display:flex;align-items:center;gap:8px;font-size:12px}.ka-page-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.ka-page-grid label{font-size:12px;color:#526372;font-weight:600}.ka-page-help{font-size:12px;color:#687783;background:#f5f7fa;padding:10px;border-left:3px solid #c09d57}.ka-table-editor-head{margin:18px 0 8px}.ka-table-editor-wrap{overflow:auto;border:1px solid #dfe5eb;border-radius:5px}#kaEditableTable{border-collapse:collapse;width:100%;min-width:520px}#kaEditableTable th,#kaEditableTable td{border:1px solid #e0e5ea;padding:5px}#kaEditableTable th{background:#f0efff}#kaEditableTable input{width:100%;min-width:90px;border:1px solid #d8dfe6;border-radius:3px;padding:8px;box-sizing:border-box}#kaEditableTable .ka-remove-col,#kaEditableTable .ka-remove-row{border:0;background:transparent;color:#a33;cursor:pointer}.ka-page-footer{margin:14px 0 0}.ka-page-footer span{font-size:11px;color:#6a7782}.ka-page-footer .ka-primary{background:#244e70;color:#fff;border-color:#244e70;padding:10px 18px}.ka-page-toolbar .ka-danger{color:#a33}.ka-custom-page-link{display:block;margin-top:4px;border:0;background:none;padding:2px 0;color:#2459a6;text-decoration:underline;cursor:pointer;font-size:11px}
+.ka-page-blocks-editor{display:grid;gap:8px;margin-top:12px}.ka-page-block{border:1px solid #dfe5eb;border-radius:5px;padding:10px;background:#fbfcfe}.ka-page-block label{display:block;font-size:11px;color:#586978;margin-bottom:5px}.ka-page-block input,.ka-page-block textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #d3dbe3;border-radius:4px}.ka-page-block textarea{min-height:65px}.ka-page-block button{margin-top:6px;border:0;background:#fff0f0;color:#a33;padding:5px 8px;cursor:pointer}.ka-detail-image{max-width:100%;height:auto;display:block;margin:8px 0;border-radius:4px}.ka-detail-block{padding:10px 0;border-bottom:1px solid #edf0f2;white-space:pre-wrap}.ka-detail-block h4{margin:0 0 5px;color:#31536b}.ka-page-grid{grid-template-columns:1fr}.ka-page-content{padding:12px}}
+</style>
+
+  <link rel="stylesheet" href="css/premium-10-10.css">
 </head>
 
 
@@ -1685,6 +1727,31 @@ document.addEventListener("click",function(event){
 ===================================================== -->
 
 <div id="map"></div>
+
+<aside id="kaInfoPanel" aria-label="Települési adatlap">
+  <div class="ka-panel-head">
+    <div class="ka-panel-kicker">Kárpátalja Atlasza · objektumadatlap</div>
+    <div class="ka-panel-title" id="kaPanelTitle">Települési adatlap</div>
+    <div class="ka-panel-subtitle" id="kaPanelSubtitle">Válassz ki egy objektumot a térképen a részletes adatok megtekintéséhez.</div>
+    <div class="ka-panel-actions"><button type="button" id="kaManagePagesBtn">＋ Új adatlap / szerkesztés</button><button type="button" id="kaExportPagesBtn">⇩ Adatlapok mentése</button></div>
+  </div>
+  <div class="ka-panel-body" id="kaPanelBody">
+    <div class="ka-panel-empty"><span class="icon">⌖</span>Kattints egy járásra, településre vagy más GeoJSON-objektumra a térképen.<br><br>A kiválasztott elem adatai itt jelennek meg. Az egyes adatok „Részletek” hivatkozásával további információs táblázat nyitható meg.</div>
+  </div>
+</aside>
+<div id="kaDetailModal" role="dialog" aria-modal="true" aria-labelledby="kaDetailTitle">
+  <div class="ka-detail-card"><div class="ka-detail-top"><h3 id="kaDetailTitle">Részletes adatok</h3><button class="ka-detail-close" type="button" onclick="KA_closeDetail()">Bezárás ✕</button></div><div class="ka-detail-content" id="kaDetailContent"></div></div>
+</div>
+<div id="kaPageEditorModal" class="ka-page-modal" role="dialog" aria-modal="true" aria-labelledby="kaPageEditorTitle">
+ <div class="ka-page-card"><div class="ka-detail-top"><h3 id="kaPageEditorTitle">Egyedi adatlap szerkesztése</h3><button class="ka-detail-close" type="button" id="kaPageEditorClose">Bezárás ✕</button></div>
+ <div class="ka-page-content"><div class="ka-page-toolbar"><button type="button" id="kaNewPageBtn">＋ Új lap</button><label>Meglévő lap <select id="kaSavedPageSelect"><option value="">— Válassz —</option></select></label><button type="button" id="kaDeletePageBtn" class="ka-danger">Lap törlése</button></div>
+ <div class="ka-page-grid"><label>Lap neve<input id="kaPageName" type="text" placeholder="Pl. Népességtörténet"></label><label>Kapcsolódó térképi objektum<input id="kaPageFeature" type="text" readonly></label><label>Ehhez az adathoz kapcsolódjon<select id="kaPageField"><option value="">— Válassz attribútumot —</option></select></label></div>
+ <p class="ka-page-help">A kiválasztott objektum adatlapján a megadott attribútum mellett jelenik meg a hiperhivatkozás. A lap tartalma táblázatként nyílik meg.</p>
+ <div class="ka-table-editor-head"><strong>Táblázat tartalma</strong><div><button type="button" id="kaAddColumnBtn">＋ Oszlop</button><button type="button" id="kaAddRowBtn">＋ Sor</button><button type="button" id="kaAddTextBtn">＋ Szöveg</button><button type="button" id="kaAddNumberBtn">＋ Szám</button><button type="button" id="kaAddImageBtn">＋ Kép feltöltése</button></div></div>
+ <div class="ka-table-editor-wrap"><table id="kaEditableTable"><thead></thead><tbody></tbody></table></div><div id="kaPageBlocksEditor" class="ka-page-blocks-editor"></div><input id="kaImageUpload" type="file" accept="image/*" multiple hidden><p class="ka-page-help">Képek: a böngészőben tárolódnak. Ha a böngésző támogatja, feltöltéskor külön mappát is kiválaszthatsz, ahová sorszámozott fájlként mentjük őket.</p>
+ <div class="ka-page-footer"><span id="kaPageSaveStatus">A módosítások a böngészőben tárolódnak.</span><button type="button" id="kaSavePageBtn" class="ka-primary">Lap mentése</button></div></div></div>
+</div>
+
 
 
 <!-- =====================================================
@@ -2005,6 +2072,148 @@ const layerControl = L.control.layers(
         position:"topright"
     }
 ).addTo(map);
+
+
+
+/* =====================================================
+   TELEPÜLÉSI / GEOJSON OBJEKTUM ADATLAP
+===================================================== */
+(function(){
+  const esc = value => String(value ?? "—").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  const titleCase = key => String(key).replace(/[_-]+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  const ignored = new Set(["stroke","stroke-width","stroke-opacity","fill","fill-opacity","__atlasEditor"]);
+  function groupFor(key){
+    const k=key.toLowerCase();
+    if(/ország|країна|oblast|область|járás|район|közösség|громада|katottg|код|közig|admin/.test(k)) return "Közigazgatási adatok";
+    if(/lakoss|населен|népess|population|terület|площа|area|sűrűség|густота|irányít|поштов|телефон|központ/.test(k)) return "Alapvető adatok";
+    if(/koordin|широт|довгот|magass|висот|tengerszint|földrajz|географ/.test(k)) return "Földrajzi adatok";
+    if(/forrás|source|hivatkoz|url|link|év|year|дата/.test(k)) return "Források és időbeliség";
+    return "Egyéb attribútumok";
+  }
+  window.KA_showFeatureInfo=function(feature,layer){
+    const props=feature?.properties||{};
+    const geometry=feature?.geometry||{};
+    const name=props["Település"]||props["település"]||props["Населений пункт"]||props["Назва"]||props["name"]||props["Name"]||props["Járás"]||props["járás"]||props["Központ"]||props["title"]||"Kiválasztott térképi objektum";
+    const title=document.getElementById("kaPanelTitle"), sub=document.getElementById("kaPanelSubtitle"), body=document.getElementById("kaPanelBody");
+    title.textContent=name; sub.textContent=`${geometry.type||"Térképi objektum"} · ${Object.keys(props).length} attribútum`;
+    const entries=Object.entries(props).filter(([k,v])=>!ignored.has(k)&&v!==null&&v!=="");
+    if(!entries.length){body.innerHTML='<div class="ka-panel-empty">Ehhez az objektumhoz nem tartoznak megjeleníthető attribútumok.</div>';return;}
+    const groups={}; entries.forEach(([k,v])=>(groups[groupFor(k)]??=[]).push([k,v]));
+    body.innerHTML=Object.entries(groups).map(([group,items])=>`<section class="ka-panel-section"><h3>${esc(group)}</h3>${items.map(([k,v],i)=>`<div class="ka-panel-row"><div class="ka-panel-label">${esc(titleCase(k))}</div><div class="ka-panel-value">${esc(typeof v==="object"?JSON.stringify(v):v)}<button class="ka-panel-detail" type="button" data-ka-detail="${esc(k)}">Részletek ↗</button><button class="ka-custom-page-link" type="button" data-ka-newpage="${esc(k)}">＋ Új lap hozzáadása</button></div></div>`).join("")}</section>`).join("");
+    body.querySelectorAll("[data-ka-detail]").forEach(btn=>btn.addEventListener("click",()=>KA_openDetail(name,btn.dataset.kaDetail,props[btn.dataset.kaDetail],props)));
+    const panel=document.getElementById("kaInfoPanel");panel.classList.remove("collapsed");
+    if(layer && layer.getBounds && layer.getBounds().isValid()) { /* a nézetet nem változtatjuk automatikusan */ }
+    window.KA_selectedFeature=feature;
+  };
+  window.KA_openDetail=function(featureName,key,value,allProps){
+    const title=document.getElementById("kaDetailTitle"), content=document.getElementById("kaDetailContent");
+    title.textContent=`${featureName} – ${titleCase(key)}`;
+    const rows=[["Település / objektum",featureName],[titleCase(key),typeof value==="object"?JSON.stringify(value,null,2):value]];
+    const sourceKeys=Object.keys(allProps).filter(k=>/forrás|source|hivatkoz|url|link|év|year|oldal|page/i.test(k));
+    sourceKeys.forEach(k=>rows.push([titleCase(k),allProps[k]]));
+    content.innerHTML=`<table class="ka-detail-table"><tbody>${rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody></table><div class="ka-detail-source"><strong>Adatforrás:</strong> A GeoJSON-állomány attribútumai alapján. Ha a forrás URL-t, dokumentumcímet, évszámot vagy oldalszámot tartalmaz, az itt jelenik meg. A hiányzó forrásadatokat később az adatbázisban kell megadni; a rendszer nem talál ki hivatkozásokat.</div>`;
+    document.getElementById("kaDetailModal").classList.add("open");
+  };
+  window.KA_closeDetail=function(){document.getElementById("kaDetailModal").classList.remove("open");};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")KA_closeDetail();});
+  document.addEventListener("DOMContentLoaded",()=>{const head=document.querySelector("#kaInfoPanel .ka-panel-head");if(head)head.addEventListener("dblclick",()=>document.getElementById("kaInfoPanel").classList.toggle("collapsed"));});
+  document.addEventListener("click",e=>{if(e.target.id==="kaDetailModal")KA_closeDetail();});
+})();
+
+/* =====================================================
+   OBJEKTUMHOZ KÖTÖTT, BŐVÍTHETŐ ADATLAP-SZERKESZTŐ
+   Sor/oszlop + szöveg/szám/kép blokkok. Képek IndexedDB-ben.
+===================================================== */
+(function(){
+ const STORE='ka_custom_feature_pages_v2', DB='ka_atlas_media_v1', MEDIA='images';
+ let pages=load(), editingId=null, currentFeature=null, currentProps={}, blocks=[];
+ const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function load(){try{return JSON.parse(localStorage.getItem(STORE)||localStorage.getItem('ka_custom_feature_pages_v1')||'[]')}catch(e){return []}}
+ function persist(){localStorage.setItem(STORE,JSON.stringify(pages));}
+ function featureName(f){const p=f?.properties||{};return p['Település']||p['település']||p['Населений пункт']||p['Назва']||p.name||p.Name||p['Járás']||p['járás']||p['Központ']||p.title||'Kiválasztott térképi objektum'}
+ function featureKey(f){const p=f?.properties||{};const id=f?.id??p.id??p.ID??p.KATOTTG??p['KATOTTГ-код']??p['KATOTTG-kód']??'';return String(id||featureName(f)).trim().toLowerCase()}
+ function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(MEDIA))r.result.createObjectStore(MEDIA)};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+ async function mediaPut(id,blob){const d=await db();return new Promise((res,rej)=>{const t=d.transaction(MEDIA,'readwrite');t.objectStore(MEDIA).put(blob,id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+ async function mediaGet(id){const d=await db();return new Promise((res,rej)=>{const r=d.transaction(MEDIA).objectStore(MEDIA).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+ async function saveToFolder(file,pageTitle,index){if(!window.showDirectoryPicker)return false;try{const root=await window.showDirectoryPicker({mode:'readwrite'});const safe=(pageTitle||'adatlap').replace(/[^a-z0-9-_]/gi,'_');const base=await root.getDirectoryHandle('Karpatalja_Atlasza_media',{create:true});const folder=await base.getDirectoryHandle(safe,{create:true});const ext=(file.name.match(/\.[a-z0-9]+$/i)||['.jpg'])[0];const filename=String(index).padStart(4,'0')+'_'+file.name.replace(/[^a-z0-9._-]/gi,'_');const h=await folder.getFileHandle(filename,{create:true});const w=await h.createWritable();await w.write(file);await w.close();return {saved:true,path:'Karpatalja_Atlasza_media/'+safe+'/'+filename};}catch(e){if(e.name!=='AbortError')console.warn('Mappába mentés nem sikerült:',e);return false}}
+ function refreshSelect(){const sel=$('kaSavedPageSelect');sel.innerHTML='<option value="">— Válassz —</option>'+pages.map(p=>`<option value="${esc(p.id)}">${esc(p.title)} · ${esc(p.field)}</option>`).join('')}
+ function renderTable(rows){const table=$('kaEditableTable');const width=Math.max(1,...rows.map(r=>r.length));const normalized=rows.map(r=>Array.from({length:width},(_,i)=>r[i]??''));table.dataset.cols=width;table.querySelector('thead').innerHTML='<tr>'+normalized[0].map((v,i)=>`<th><input aria-label="Oszlop neve" data-r="0" data-c="${i}" value="${esc(v)}"><button class="ka-remove-col" type="button" data-col="${i}">×</button></th>`).join('')+'</tr>';table.querySelector('tbody').innerHTML=normalized.slice(1).map((row,ri)=>`<tr>${row.map((v,ci)=>`<td><input data-r="${ri+1}" data-c="${ci}" value="${esc(v)}"></td>`).join('')}<td><button type="button" class="ka-remove-row" data-row="${ri+1}">Sor törlése ×</button></td></tr>`).join('')}
+ function readTable(){const inputs=[...$('kaEditableTable').querySelectorAll('input[data-r]')];const maxR=Math.max(0,...inputs.map(x=>+x.dataset.r)),maxC=Math.max(0,...inputs.map(x=>+x.dataset.c));const rows=Array.from({length:maxR+1},()=>Array(maxC+1).fill(''));inputs.forEach(x=>rows[+x.dataset.r][+x.dataset.c]=x.value);return rows}
+ function renderBlocks(){const host=$('kaPageBlocksEditor');host.innerHTML=blocks.map((b,i)=>`<div class="ka-page-block" data-block="${i}"><label>${b.type==='text'?'Szöveges tartalom':b.type==='number'?'Számadat':'Kép'}</label>${b.type==='text'?`<textarea data-block-value="${i}" placeholder="Írd be a szöveget">${esc(b.value||'')}</textarea>`:b.type==='number'?`<input type="number" step="any" data-block-value="${i}" value="${esc(b.value||'')}" placeholder="Számérték">`: `<strong>${esc(b.name||'Feltöltött kép')}</strong><div>${esc(b.path||'A kép a böngésző tárhelyén van elmentve')}</div>`}<button type="button" data-remove-block="${i}">Elem törlése</button></div>`).join('')}
+ function collectBlocks(){document.querySelectorAll('[data-block-value]').forEach(el=>{const b=blocks[+el.dataset.blockValue];if(b)b.value=el.value})}
+ function fillEditor(page,field){editingId=page?.id||null;$('kaPageName').value=page?.title||'';$('kaPageFeature').value=featureName(currentFeature);const sel=$('kaPageField');sel.innerHTML='<option value="">— Válassz attribútumot —</option>'+Object.keys(currentProps).map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');sel.value=page?.field||field||'';renderTable(page?.rows||[['Oszlop 1','Oszlop 2'],['','']]);blocks=JSON.parse(JSON.stringify(page?.blocks||[]));renderBlocks();$('kaPageEditorTitle').textContent=page?'Adatlap szerkesztése':'Új lap létrehozása';}
+ function openEditor(field){if(!currentFeature){alert('Előbb válassz ki egy objektumot a térképen.');return;}refreshSelect();fillEditor(null,field);$('kaPageEditorModal').classList.add('open')}
+ async function showPage(page){$('kaDetailTitle').textContent=page.title;let html='';const rows=page.rows||[];if(rows.length)html+=`<div style="overflow:auto"><table class="ka-detail-table"><thead><tr>${rows[0].map(v=>`<th>${esc(v)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;for(const b of page.blocks||[]){if(b.type==='text')html+=`<div class="ka-detail-block">${esc(b.value)}</div>`;else if(b.type==='number')html+=`<div class="ka-detail-block"><strong>${esc(b.label||'Számadat')}:</strong> ${esc(b.value)}</div>`;else if(b.type==='image'){let url='';try{const blob=await mediaGet(b.mediaId);if(blob)url=URL.createObjectURL(blob)}catch(e){}if(url)html+=`<div class="ka-detail-block"><h4>${esc(b.name||'Kép')}</h4><img class="ka-detail-image" src="${url}" alt="${esc(b.name||'Atlasz kép')}"><small>${esc(b.path||'')}</small></div>`}}
+ $('kaDetailContent').innerHTML=(html||'<p>Ehhez az adatlaphoz még nincs tartalom.</p>')+'<div class="ka-detail-source">Az adatlap a kiválasztott térképi objektumhoz és attribútumhoz kapcsolódik.</div>';$('kaDetailModal').classList.add('open')}
+ const baseOpen=window.KA_openDetail;window.KA_openDetail=function(featureNameArg,key,value,allProps){const p=pages.find(x=>x.featureKey===featureKey(currentFeature)&&x.field===key);if(p){showPage(p);return}if(baseOpen)baseOpen(featureNameArg,key,value,allProps)};
+ const oldShow=window.KA_showFeatureInfo;window.KA_showFeatureInfo=function(feature,layer){currentFeature=feature;currentProps=feature?.properties||{};if(oldShow)oldShow(feature,layer);const body=$('kaPanelBody');body?.querySelectorAll('[data-ka-newpage]').forEach(btn=>{const field=btn.dataset.kaNewpage;btn.addEventListener('click',()=>openEditor(field));const linked=pages.find(p=>p.featureKey===featureKey(currentFeature)&&p.field===field);if(linked){const open=document.createElement('button');open.type='button';open.className='ka-custom-page-link';open.textContent='↗ '+linked.title+' megnyitása';open.addEventListener('click',()=>showPage(linked));btn.after(open);}});};
+ $('kaManagePagesBtn')?.addEventListener('click',()=>openEditor(''));
+ $('kaPageEditorClose')?.addEventListener('click',()=>$('kaPageEditorModal').classList.remove('open'));
+ $('kaNewPageBtn')?.addEventListener('click',()=>fillEditor(null,''));
+ $('kaSavedPageSelect')?.addEventListener('change',e=>{const p=pages.find(x=>x.id===e.target.value);if(p)fillEditor(p)});
+ $('kaAddRowBtn')?.addEventListener('click',()=>{const r=readTable();r.push(Array(r[0]?.length||2).fill(''));renderTable(r)});
+ $('kaAddColumnBtn')?.addEventListener('click',()=>{const r=readTable();r.forEach((x,i)=>x.push(i===0?`Oszlop ${x.length+1}`:''));renderTable(r)});
+ $('kaAddTextBtn')?.addEventListener('click',()=>{collectBlocks();blocks.push({type:'text',value:''});renderBlocks()});
+ $('kaAddNumberBtn')?.addEventListener('click',()=>{collectBlocks();blocks.push({type:'number',label:'Számadat',value:''});renderBlocks()});
+ $('kaAddImageBtn')?.addEventListener('click',()=>$('kaImageUpload').click());
+ $('kaImageUpload')?.addEventListener('change',async e=>{const files=[...e.target.files||[]];collectBlocks();for(let i=0;i<files.length;i++){const f=files[i];if(!f.type.startsWith('image/'))continue;const mediaId='img_'+Date.now()+'_'+i;await mediaPut(mediaId,f);const folder=await saveToFolder(f,$('kaPageName').value||'adatlap',blocks.filter(b=>b.type==='image').length+1);blocks.push({type:'image',mediaId,name:f.name,path:folder?.path||'IndexedDB: Kárpátalja Atlasza'});}renderBlocks();e.target.value=''});
+ $('kaPageBlocksEditor')?.addEventListener('click',e=>{if(e.target.dataset.removeBlock!==undefined){collectBlocks();blocks.splice(+e.target.dataset.removeBlock,1);renderBlocks()}});
+ $('kaEditableTable')?.addEventListener('click',e=>{if(e.target.dataset.col!==undefined){const c=+e.target.dataset.col;const r=readTable().map(x=>x.filter((_,i)=>i!==c));if(!r[0].length)r.forEach(x=>x.push(''));renderTable(r)}if(e.target.dataset.row!==undefined){const r=readTable();r.splice(+e.target.dataset.row,1);if(r.length<2)r.push(Array(r[0]?.length||2).fill(''));renderTable(r)}});
+ $('kaSavePageBtn')?.addEventListener('click',()=>{collectBlocks();const title=$('kaPageName').value.trim(),field=$('kaPageField').value;if(!title)return alert('Adj nevet az új lapnak.');if(!field)return alert('A lapot egy konkrét térképi adathoz kell kapcsolni.');const page={id:editingId||('kap_'+Date.now()),title,field,featureKey:featureKey(currentFeature),featureName:featureName(currentFeature),rows:readTable(),blocks};const ix=pages.findIndex(x=>x.id===page.id);if(ix>=0)pages[ix]=page;else pages.push(page);persist();refreshSelect();$('kaSavedPageSelect').value=page.id;$('kaPageSaveStatus').textContent='Mentve. A kiválasztott adat mellett megjelenik az új lap hivatkozása.';if(window.KA_showFeatureInfo)window.KA_showFeatureInfo(currentFeature)});
+ $('kaDeletePageBtn')?.addEventListener('click',()=>{if(!editingId)return alert('Előbb válassz ki egy mentett lapot.');if(!confirm('Biztosan törlöd ezt az adatlapot?'))return;pages=pages.filter(x=>x.id!==editingId);persist();editingId=null;refreshSelect();fillEditor(null);if(currentFeature)window.KA_showFeatureInfo(currentFeature)});
+ $('kaExportPagesBtn')?.addEventListener('click',()=>{const blob=new Blob([JSON.stringify(pages,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='karpatalja-atlasza-egyedi-adatlapok.json';a.click();URL.revokeObjectURL(url)});
+ $('kaPageEditorModal')?.addEventListener('click',e=>{if(e.target.id==='kaPageEditorModal')e.currentTarget.classList.remove('open')});
+})();
+
+/* =====================================================
+   KÁRPÁTALJA JÁRÁSI BEOSZTÁSA – ALAPRÉTEG
+   Forrás: a projektbe mellékelt GeoJSON állomány.
+   A réteg az OSM fölött jelenik meg, és a rétegkezelőből
+   külön ki-/bekapcsolható.
+===================================================== */
+
+const karpataljaDistricts = L.geoJSON(null, {
+    style: function(feature) {
+        const p = feature.properties || {};
+        return {
+            color: p.stroke || "#312E81",
+            weight: Number(p["stroke-width"] ?? 1.5),
+            opacity: Number(p["stroke-opacity"] ?? 1),
+            fillColor: p.fill || "#5B2AB6",
+            fillOpacity: Number(p["fill-opacity"] ?? 0.22)
+        };
+    },
+    onEachFeature: function(feature, layer) {
+        const p = feature.properties || {};
+        const name = p["Járás"] || "Névtelen járás";
+        const details = [
+            `<strong>${name} járás</strong>`,
+            p["Központ"] ? `Járási központ: ${p["Központ"]}` : "",
+            p["Terület"] != null ? `Terület: ${p["Terület"]} km²` : "",
+            p["Lakosság"] ? `Lakosság: ${p["Lakosság"]} fő` : "",
+            p["Települések száma"] != null ? `Települések száma: ${p["Települések száma"]}` : "",
+            p["Kistérségek száma"] != null ? `Kistérségek száma: ${p["Kistérségek száma"]}` : "",
+            p["Népsűrűség Fő/négyzetkilométer"] ? `Népsűrűség: ${p["Népsűrűség Fő/négyzetkilométer"]} fő/km²` : ""
+        ].filter(Boolean).join("<br>");
+        layer.bindPopup(details);
+        layer.bindTooltip(name, { sticky: true, direction: "center", className: "ka-district-label" });
+        layer.on("click", function(){ window.KA_showFeatureInfo(feature, layer); });
+    }
+});
+
+fetch("data/karpatalja-jarasok.geojson")
+    .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+    })
+    .then(data => {
+        karpataljaDistricts.addData(data);
+        karpataljaDistricts.addTo(map);
+        layerControl.addOverlay(karpataljaDistricts, "🗺️ Kárpátalja járási beosztása");
+        const bounds = karpataljaDistricts.getBounds();
+        if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24] });
+    })
+    .catch(error => console.error("A Kárpátalja járási GeoJSON nem tölthető be:", error));
 
 /* =====================================================
    ATLASZOSÍTÁS / RÉTEG ÁTLÁTSZÓSÁG
@@ -5004,6 +5213,7 @@ async function addImportedGeoJSON(data,label="Importált GeoJSON"){
             if(feature.properties){
                 const html=Object.entries(feature.properties).map(([k,v])=>`<b>${popupEsc(k)}</b>: ${popupEsc(v)}`).join("<br>");
                 if(html) child.bindPopup(`<div style="font:11px Arial,sans-serif">${html}</div>`);
+                child.on("click", function(){ window.KA_showFeatureInfo(feature, child); });
             }
         }
     });
@@ -7903,6 +8113,7 @@ window.addEventListener("orientationchange",()=>setTimeout(()=>window.AtlasMapUX
 
 
 
+<script src="js/ka-home-atlas.js"></script>
 <script src="js/v18-geojson-filename.js"></script>
 <script src="js/v19-display-name.js"></script>
 
@@ -7917,6 +8128,15 @@ window.addEventListener("orientationchange",()=>setTimeout(()=>window.AtlasMapUX
 <script src="js/georeferencing.js"></script>
 <script src="js/raster-export.js"></script>
 <script>document.addEventListener("DOMContentLoaded",function(){var g=document.getElementById("headerGeoreferencingButton"),b=document.getElementById("headerRasterExportButton");if(g)g.addEventListener("click",function(){window.KA_openGeoreferencing&&window.KA_openGeoreferencing();});if(b)b.addEventListener("click",function(){window.KA_openRasterExport&&window.KA_openRasterExport();});});</script>
+
+<script>
+window.addEventListener("load",function(){
+  const key="ka_active_basemap_id";
+  const dbReq=indexedDB.open("KA_GeoJSON_Library",1);
+  dbReq.onupgradeneeded=()=>{if(!dbReq.result.objectStoreNames.contains("files"))dbReq.result.createObjectStore("files",{keyPath:"id"});};
+  dbReq.onsuccess=()=>{const id=localStorage.getItem(key);if(!id)return;const req=dbReq.result.transaction("files","readonly").objectStore("files").get(id);req.onsuccess=()=>{const rec=req.result;if(rec&&typeof window.addImportedGeoJSON==="function")window.addImportedGeoJSON(rec.geojson,rec.name).catch(console.error);};};
+});
+</script>
 </body>
 </html>
 
