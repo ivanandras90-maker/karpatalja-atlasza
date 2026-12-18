@@ -1800,6 +1800,7 @@ document.addEventListener("click",function(event){
 
 
 <script src="js/outdoors-basemap.js"></script>
+<script src="js/kistersegek-reszletes.js"></script>
 
 <script>
 
@@ -1990,7 +1991,53 @@ const galleryLayer =
    RÉTEGEK
 ===================================================== */
 
+
+/* =====================================================
+   RÉSZLETES KISTÉRSÉGI HATÁROK
+   Forrás: kistersegek_reszletes.geojson / WGS84
+===================================================== */
+const kistersegekReszletesLayer = L.geoJSON(
+    (typeof kistersegekReszletesGeoJSON !== "undefined")
+        ? kistersegekReszletesGeoJSON
+        : null,
+    {
+        style: function() {
+            return {
+                color: "#00A6A6",
+                weight: 1.6,
+                opacity: 0.95,
+                fillColor: "#22C7B8",
+                fillOpacity: 0.16
+            };
+        },
+        onEachFeature: function(feature, layer) {
+            const p = feature.properties || {};
+            const esc = value => String(value ?? "—").replace(/[&<>"']/g, ch =>
+                ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])
+            );
+            const title = p["Kistérsége"] || p["Kistérség"] || "Névtelen kistérség";
+            const rows = [
+                ["Kistérség", title],
+                ["Járás", p["Járások"] ?? p["Járás"]],
+                ["Ukrán név", p["Ukrán_név"]],
+                ["Azonosító", p["Id"]]
+            ].filter(([, value]) => value !== undefined && value !== null && value !== "");
+            const popup = `<div class="ka-kisterseg-popup"><strong>${esc(title)}</strong><table>${rows.slice(1).map(([k,v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table></div>`;
+            layer.bindPopup(popup);
+            layer.bindTooltip(title, {sticky:true, className:"ka-district-label"});
+            layer.on("click", function() {
+                if (typeof window.KA_showFeatureInfo === "function") {
+                    window.KA_showFeatureInfo(feature, layer);
+                }
+            });
+        }
+    }
+);
+kistersegekReszletesLayer.addTo(map);
+layerControl.addOverlay(kistersegekReszletesLayer, "🟩 Részletes kistérségi határok");
+
 const overlays = {
+    "🟩 Részletes kistérségi határok": kistersegekReszletesLayer,
 
     "🏔️ Domborzat":
         relief,
