@@ -1808,8 +1808,9 @@ $("loginError").style.display="block";
 }
 
 function logout(){
+// Admin munkamenet lezárása, majd visszatérés az atlasz nyilvános kezdőlapjára.
 sessionStorage.removeItem("atlasz_admin_logged");
-location.reload();
+window.location.replace("../frontend/index.html");
 }
 
 $("adminPassword").addEventListener("keydown",e=>{
@@ -3290,5 +3291,6 @@ loadAtlasJSON();
 
 <script src="js/admin.js"></script>
 <script src="js/ka-home-admin.js"></script>
+<script src="js/ka-topic-admin.js"></script>
 </body>
 </html>

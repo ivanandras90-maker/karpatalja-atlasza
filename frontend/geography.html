@@ -1639,6 +1639,7 @@ document.addEventListener("click",function(event){
 <link rel="stylesheet" href="css/georeferencing.css">
 <link rel="stylesheet" href="css/premium-unified.css">
 <link rel="stylesheet" href="css/layer-workspace-premium.css">
+<link rel="stylesheet" href="css/ka-topic-symbology.css">
 
 <style>
 .ka-district-label {
@@ -1725,6 +1726,33 @@ document.addEventListener("click",function(event){
 <!-- =====================================================
      TÉRKÉP
 ===================================================== -->
+
+<style id="ka-restored-topic-sidebar-css">
+#kaHomeNav{position:fixed!important;z-index:12000!important;left:8px!important;top:66px!important;width:290px;max-height:calc(100vh - 78px);overflow-y:auto;background:#fff;color:#253747;border:1px solid #d8dee5;border-radius:8px;box-shadow:0 5px 22px rgba(23,43,58,.25);font:14px Arial,sans-serif}
+#kaHomeNav .kh-head{background:#102638;color:#fff;padding:15px;font-size:20px;font-weight:700}#kaHomeNav .kh-sub{font-size:11px;color:#d9e1e8;margin-top:4px}
+#kaHomeNav button,#kaHomeNav a{display:block;width:100%;text-align:left;padding:11px 14px;border:0;border-bottom:1px solid #edf0f3;background:#fff;color:#254d76;text-decoration:none;cursor:pointer;font:14px Arial,sans-serif}
+#kaHomeNav .kh-section{padding:9px 14px 5px;color:#687987;font-size:10px;font-weight:bold;letter-spacing:1px;background:#f6f8fa}
+#kaHomeNav .kh-topic-btn{display:flex;justify-content:space-between;align-items:center}#kaHomeNav .kh-topic-layers{display:none;background:#f7f9fb;padding:3px 8px 7px;border-bottom:1px solid #e4e9ee}#kaHomeNav .kh-topic.open+.kh-topic-layers{display:block}
+#kaHomeNav .kh-layer{padding:8px 6px;border-bottom:1px solid #e5eaf0;font-size:12px;color:#29465d}#kaHomeNav .kh-layer-line{display:flex;align-items:center;gap:6px}#kaHomeNav .kh-layer-line label{flex:1;overflow-wrap:anywhere}#kaHomeNav .kh-order{width:22px!important;padding:2px!important;text-align:center!important;border:1px solid #d5dde5!important;border-radius:4px!important;font-size:12px!important;background:#fff!important;color:#345!important}#kaHomeNav .kh-order:disabled{opacity:.25}#kaHomeNav .kh-layer input[type=range]{width:100%;margin:5px 0 0}#kaHomeNav .kh-layer small{color:#657786;font-size:10px}#kaHomeNav .kh-toggle{position:sticky;top:0;float:right;background:#29475d;color:#fff;width:auto;padding:4px 8px;border:0}#kaHomeNav.collapsed{width:44px;height:44px;overflow:hidden}#kaHomeNav.collapsed>*:not(.kh-toggle){display:none}#kaHomeNav.collapsed .kh-toggle{height:44px;width:44px}
+@media(max-width:700px){#kaHomeNav{left:5px!important;top:55px!important;width:min(290px,calc(100vw - 10px));max-height:calc(100vh - 65px)}}
+</style>
+<aside id="kaHomeNav" aria-label="Földrajzi témakörök">
+<button class="kh-toggle" id="khToggle" type="button" title="Menü összecsukása">☰</button>
+<div class="kh-head">Kárpátalja<div class="kh-sub">Földrajzi és történeti atlasz · Fő lap</div></div>
+<div class="kh-section">FÖLDRAJZI TÉMAKÖRÖK</div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Közigazgatás"><span>Közigazgatás</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Közigazgatás"><div class="kh-file">Rétegek betöltése…</div></div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Domborzat"><span>Domborzat</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Domborzat"><div class="kh-file">Rétegek betöltése…</div></div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Geológia"><span>Geológia</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Geológia"><div class="kh-file">Rétegek betöltése…</div></div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Geomorfológia"><span>Geomorfológia</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Geomorfológia"><div class="kh-file">Rétegek betöltése…</div></div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Vízrajz"><span>Vízrajz</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Vízrajz"><div class="kh-file">Rétegek betöltése…</div></div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Éghajlat"><span>Éghajlat</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Éghajlat"><div class="kh-file">Rétegek betöltése…</div></div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Talaj"><span>Talaj</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Talaj"><div class="kh-file">Rétegek betöltése…</div></div>
+<button type="button" class="kh-topic kh-topic-btn" data-topic="Növényzet"><span>Növényzet</span><span class="kh-chevron">＋</span></button><div class="kh-topic-layers" data-topic-layers="Növényzet"><div class="kh-file">Rétegek betöltése…</div></div>
+<div class="kh-section">ADMINISZTRÁCIÓ</div><a href="../admin/index.html">⚙ Admin felület</a>
+</aside>
+<script>
+(function(){const nav=document.getElementById('kaHomeNav');if(!nav)return;nav.querySelector('#khToggle').addEventListener('click',()=>nav.classList.toggle('collapsed'));nav.querySelectorAll('.kh-topic-btn').forEach(btn=>btn.addEventListener('click',()=>{const opened=btn.classList.toggle('open');const chevron=btn.querySelector('.kh-chevron');if(chevron)chevron.textContent=opened?'－':'＋';window.KATopicLayers?.renderSidebar?.();}));})();
+</script>
 
 <div id="map"></div>
 
@@ -2165,55 +2193,8 @@ const layerControl = L.control.layers(
  $('kaPageEditorModal')?.addEventListener('click',e=>{if(e.target.id==='kaPageEditorModal')e.currentTarget.classList.remove('open')});
 })();
 
-/* =====================================================
-   KÁRPÁTALJA JÁRÁSI BEOSZTÁSA – ALAPRÉTEG
-   Forrás: a projektbe mellékelt GeoJSON állomány.
-   A réteg az OSM fölött jelenik meg, és a rétegkezelőből
-   külön ki-/bekapcsolható.
-===================================================== */
-
-const karpataljaDistricts = L.geoJSON(null, {
-    style: function(feature) {
-        const p = feature.properties || {};
-        return {
-            color: p.stroke || "#312E81",
-            weight: Number(p["stroke-width"] ?? 1.5),
-            opacity: Number(p["stroke-opacity"] ?? 1),
-            fillColor: p.fill || "#5B2AB6",
-            fillOpacity: Number(p["fill-opacity"] ?? 0.22)
-        };
-    },
-    onEachFeature: function(feature, layer) {
-        const p = feature.properties || {};
-        const name = p["Járás"] || "Névtelen járás";
-        const details = [
-            `<strong>${name} járás</strong>`,
-            p["Központ"] ? `Járási központ: ${p["Központ"]}` : "",
-            p["Terület"] != null ? `Terület: ${p["Terület"]} km²` : "",
-            p["Lakosság"] ? `Lakosság: ${p["Lakosság"]} fő` : "",
-            p["Települések száma"] != null ? `Települések száma: ${p["Települések száma"]}` : "",
-            p["Kistérségek száma"] != null ? `Kistérségek száma: ${p["Kistérségek száma"]}` : "",
-            p["Népsűrűség Fő/négyzetkilométer"] ? `Népsűrűség: ${p["Népsűrűség Fő/négyzetkilométer"]} fő/km²` : ""
-        ].filter(Boolean).join("<br>");
-        layer.bindPopup(details);
-        layer.bindTooltip(name, { sticky: true, direction: "center", className: "ka-district-label" });
-        layer.on("click", function(){ window.KA_showFeatureInfo(feature, layer); });
-    }
-});
-
-fetch("data/karpatalja-jarasok.geojson")
-    .then(response => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-    })
-    .then(data => {
-        karpataljaDistricts.addData(data);
-        karpataljaDistricts.addTo(map);
-        layerControl.addOverlay(karpataljaDistricts, "🗺️ Kárpátalja járási beosztása");
-        const bounds = karpataljaDistricts.getBounds();
-        if (bounds.isValid()) map.fitBounds(bounds, { padding: [24, 24] });
-    })
-    .catch(error => console.error("A Kárpátalja járási GeoJSON nem tölthető be:", error));
+/* A tematikus GeoJSON-rétegeket a ka-topic-layers.js kezeli.
+   A járások alapértelmezésben kikapcsolt állapotban maradnak. */
 
 /* =====================================================
    ATLASZOSÍTÁS / RÉTEG ÁTLÁTSZÓSÁG
@@ -8114,6 +8095,7 @@ window.addEventListener("orientationchange",()=>setTimeout(()=>window.AtlasMapUX
 
 
 <script src="js/ka-home-atlas.js"></script>
+<script src="js/ka-topic-layers.js"></script>
 <script src="js/v18-geojson-filename.js"></script>
 <script src="js/v19-display-name.js"></script>
 
@@ -8130,12 +8112,20 @@ window.addEventListener("orientationchange",()=>setTimeout(()=>window.AtlasMapUX
 <script>document.addEventListener("DOMContentLoaded",function(){var g=document.getElementById("headerGeoreferencingButton"),b=document.getElementById("headerRasterExportButton");if(g)g.addEventListener("click",function(){window.KA_openGeoreferencing&&window.KA_openGeoreferencing();});if(b)b.addEventListener("click",function(){window.KA_openRasterExport&&window.KA_openRasterExport();});});</script>
 
 <script>
-window.addEventListener("load",function(){
-  const key="ka_active_basemap_id";
-  const dbReq=indexedDB.open("KA_GeoJSON_Library",1);
-  dbReq.onupgradeneeded=()=>{if(!dbReq.result.objectStoreNames.contains("files"))dbReq.result.createObjectStore("files",{keyPath:"id"});};
-  dbReq.onsuccess=()=>{const id=localStorage.getItem(key);if(!id)return;const req=dbReq.result.transaction("files","readonly").objectStore("files").get(id);req.onsuccess=()=>{const rec=req.result;if(rec&&typeof window.addImportedGeoJSON==="function")window.addImportedGeoJSON(rec.geojson,rec.name).catch(console.error);};};
-});
+/* A korábban elmentett GeoJSON-alapréteg automatikus betöltése letiltva. */
+window.addEventListener("load",function(){localStorage.removeItem("ka_active_basemap_id");});
+/* Visszatéréskor a szerkesztőablakok ne nyíljanak meg automatikusan. */
+(function(){
+ function closeEditors(){
+  const modal=document.getElementById("layerFeatureEditorModal");
+  if(modal){modal.style.display="none";modal.setAttribute("aria-hidden","true");}
+  const draw=document.getElementById("featureEditorPanel");
+  if(draw){draw.hidden=true;draw.style.display="none";}
+ }
+ window.addEventListener("pageshow",closeEditors);
+ window.addEventListener("pagehide",closeEditors);
+ document.addEventListener("DOMContentLoaded",closeEditors);
+})();
 </script>
 </body>
 </html>
